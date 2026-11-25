@@ -38,20 +38,6 @@ Sistem ini dirancang menggunakan pendekatan **Arsitektur Hybrid** yang menggabun
 
 ```
 
-```## Struktur Direktori Proyek
-SCALE/
-├── app_wa.py                   # Server utama Flask, logika Hybrid (AI + CSV), & integrasi Fonnte
-├── train.py                    # Skrip pelatihan model Neural Network & generator grafik akurasi
-├── intents.json                # Dataset pola pertanyaan (patterns) dan jawaban (responses)
-├── data_dpa.csv                # Basis data pembagian kelas & Dosen Wali mahasiswa S1 TI 2025
-├── model_scale.pkl             # Model AI hasil pelatihan (MLPClassifier)
-├── words.pkl                   # Kamus kosakata hasil tokenisasi & stemming
-├── classes.pkl                 # Daftar label kategori (intent)
-├── grafik_training_scale.png   # Grafik evaluasi performa & akurasi pelatihan model
-├── requirements.txt            # Daftar pustaka Python untuk kebutuhan deployment
-└── README.md                   # Dokumentasi proyek
-```
-
 ## TEKNOLOGI YANG DIGUNAKAN
 
 1. Bahasa Pemrograman
