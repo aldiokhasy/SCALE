@@ -1,0 +1,148 @@
+{
+  "intents": [
+    {
+      "tag": "sapaan",
+      "patterns": [
+        "halo", "hai", "p", "assalamualaikum", "selamat pagi", "selamat siang", "selamat sore", "permisi", "bro", "min", "admin"
+      ],
+      "responses": [
+        "Halo! Selamat datang di *SCALE (Sistem Chatbot Akademik & Layanan Edukasi)* 🎓\n\nAda yang bisa saya bantu seputar jadwal kuliah Semester 3 atau layanan akademik UNESA? Ketik *menu* untuk melihat daftar informasi."
+      ]
+    },
+    {
+      "tag": "menu_bantuan",
+      "patterns": [
+        "menu", "bantuan", "help", "bisa apa aja", "fitur", "daftar layanan", "info apa saja", "cara pakai"
+      ],
+      "responses": [
+       "📋 *DAFTAR LAYANAN SCALE*\n\nSilakan ketik *angka* atau pertanyaan seputar topik berikut:\n1️⃣ *Jadwal Kuliah Semester 3*\n2️⃣ *Kalender Akademik 2025/2026*\n3️⃣ *Administrasi, KRS & UKT*\n4️⃣ *Tugas Akhir / Sempro*\n5️⃣ *Kontak & Daftar Ruangan*\n6️⃣ *Cek Dosen Wali / DPA*"
+    ]
+  },
+    {
+      "tag": "daftar_jadwal",
+      "patterns": [
+        "1", "1️⃣", "jadwal kuliah", "jadwal semester 3", "semua jadwal", "daftar mata kuliah", "jadwal minggu ini", "lihat jadwal", "matkul apa saja"
+      ],
+      "responses": [
+        "🗓️ *JADWAL KULIAH SEMESTER 3*\n\n*SENIN*\n• 13.00 - 15.30 : Jaringan Komputer (A10.03.01)\n• 15.30 - 18.00 : Sains Komputasi (A10.01.01)\n\n*SELASA*\n• 13.00 - 16.20 : Pemrograman Berbasis Platform / PBP (A10.01.04)\n• 16.20 - 18.00 : Bahasa Inggris (VIRTUAL)\n\n*RABU*\n• 09.30 - 13.00 : Basis Data (A10.01.19)\n• 16.20 - 18.00 : Bahasa Indonesia (VIRTUAL)\n\n*KAMIS*\n• 07.00 - 09.30 : Kecerdasan Buatan (A10.04.20)\n\n_Ketik nama mata kuliah (contoh: *jadwal kecerdasan buatan*) untuk info detail._"
+      ]
+    },
+    {
+      "tag": "jadwal_jarkom",
+      "patterns": [
+        "jadwal jaringan komputer", "jadwal jarkom", "jarkom hari apa", "jam berapa kuliah jaringan komputer", "ruang kuliah jarkom", "matkul jaringan komputer kapan"
+      ],
+      "responses": [
+        "🌐 *JADWAL MATA KULIAH: JARINGAN KOMPUTER*\n• *Hari:* Senin\n• *Waktu:* 13.00 - 15.30 WIB\n• *Ruangan:* A10.03.01"
+      ]
+    },
+    {
+      "tag": "jadwal_sains_komputasi",
+      "patterns": [
+        "jadwal sains komputasi", "sains komputasi hari apa", "jam berapa sains komputasi", "ruangan sains komputasi", "matkul sains komputasi kapan"
+      ],
+      "responses": [
+        "🧮 *JADWAL MATA KULIAH: SAINS KOMPUTASI*\n• *Hari:* Senin\n• *Waktu:* 15.30 - 18.00 WIB\n• *Ruangan:* A10.01.01"
+      ]
+    },
+    {
+      "tag": "jadwal_pbp",
+      "patterns": [
+        "jadwal pbp", "jadwal pemrograman berbasis platform", "pbp hari apa", "jam berapa matkul pbp", "ruangan pbp", "kapan kuliah pbp"
+      ],
+      "responses": [
+        "💻 *JADWAL MATA KULIAH: PEMROGRAMAN BERBASIS PLATFORM (PBP)*\n• *Hari:* Selasa\n• *Waktu:* 13.00 - 16.20 WIB\n• *Ruangan:* A10.01.04"
+      ]
+    },
+    {
+      "tag": "jadwal_bahasa_inggris",
+      "patterns": [
+        "jadwal bahasa inggris", "bahasa inggris hari apa", "jam berapa bahasa inggris", "ruangan bahasa inggris", "matkul bahasa inggris kapan"
+      ],
+      "responses": [
+        "🇬🇧 *JADWAL MATA KULIAH: BAHASA INGGRIS*\n• *Hari:* Selasa\n• *Waktu:* 16.20 - 18.00 WIB\n• *Ruangan:* VIRTUAL (Daring)"
+      ]
+    },
+    {
+      "tag": "jadwal_basis_data",
+      "patterns": [
+        "jadwal basis data", "matkul basdat hari apa", "jam berapa basis data", "ruangan basdat", "kapan kuliah basis data"
+      ],
+      "responses": [
+        "🗄️ *JADWAL MATA KULIAH: BASIS DATA*\n• *Hari:* Rabu\n• *Waktu:* 09.30 - 13.00 WIB\n• *Ruangan:* A10.01.19"
+      ]
+    },
+    {
+      "tag": "jadwal_bahasa_indonesia",
+      "patterns": [
+        "jadwal bahasa indonesia", "bahasa indonesia hari apa", "jam berapa bahasa indonesia", "ruangan bahasa indonesia", "matkul bahasa indonesia kapan"
+      ],
+      "responses": [
+        "🇮🇩 *JADWAL MATA KULIAH: BAHASA INDONESIA*\n• *Hari:* Rabu\n• *Waktu:* 16.20 - 18.00 WIB\n• *Ruangan:* VIRTUAL (Daring)"
+      ]
+    },
+    {
+      "tag": "jadwal_kecerdasan_buatan",
+      "patterns": [
+        "jadwal kecerdasan buatan", "jadwal ai", "kecerdasan buatan hari apa", "jam berapa matkul ai", "ruangan kecerdasan buatan", "kapan kuliah ai"
+      ],
+      "responses": [
+        "🤖 *JADWAL MATA KULIAH: KECERDASAN BUATAN*\n• *Hari:* Kamis\n• *Waktu:* 07.00 - 09.30 WIB\n• *Ruangan:* A10.04.20"
+      ]
+    },
+    {
+      "tag": "kalender_akademik",
+      "patterns": [
+        "2", "2️⃣", "kalender akademik", "kapan mulai uts", "kapan uas", "penilaian formatif", "penilaian sumatif", "minggu tenang", "libur idul fitri", "jadwal kuliah semester genap", "entry nilai", "kapan masuk kuliah"
+      ],
+      "responses": [
+        "📅 *KALENDER AKADEMIK UNESA 2025/2026*\n\n*SEMESTER GASAL (1 Agt 2025 - 31 Jan 2026)*\n• Kuliah Ke-1: 25 Agt - 10 Okt 2025\n• Penilaian Formatif (UTS): 13 - 17 Okt 2025\n• Kuliah Ke-2: 20 Okt - 5 Des 2025\n• Minggu Tenang: 8 - 12 Des 2025\n• Penilaian Sumatif (UAS): 15 - 26 Des 2025\n• Entry Nilai: 20 Des 2025 - 10 Jan 2026\n\n*SEMESTER GENAP (1 Feb - 31 Jul 2026)*\n• Kuliah Ke-1: 2 Feb - 20 Mar 2026\n• Libur Idul Fitri: 18 - 25 Mar 2026\n• Penilaian Formatif (UTS): 30 Mar - 3 Apr 2026\n• Kuliah Ke-2: 6 Apr - 22 Mei 2026\n• Minggu Tenang: 25 - 29 Mei 2026\n• Penilaian Sumatif (UAS): 1 - 12 Jun 2026\n• Entry Nilai: 12 - 29 Jun 2026"
+      ]
+    },
+    {
+      "tag": "administrasi_ukt_krs",
+      "patterns": [
+        "3", "3️⃣", "administrasi", "ukt", "cara bayar ukt", "pembayaran ukt", "kapan bayar ukt", "jadwal krs", "kepenasihatan krs", "pengajuan cuti", "kapan cuti kuliah", "batas akhir skripsi"
+      ],
+      "responses": [
+        "💳 *INFORMASI ADMINISTRASI, UKT & KRS (2025/2026)*\n\n*1. Pembayaran SPP/UKT Mahasiswa Lama*\n• Gasal: 14 - 31 Juli 2025\n• Genap: 13 - 31 Januari 2026\n\n*2. Kepenasihatan & KRS Mahasiswa Lama*\n• Gasal: 11 - 15 Agustus 2025\n• Genap: 26 - 30 Januari 2026\n\n*3. Masa Pengajuan Cuti Kuliah*\n• Gasal: 21 - 31 Juli 2025 (Persetujuan: 29 - 31 Juli 2025)\n• Genap: 19 - 31 Januari 2026 (Persetujuan: 29 - 31 Januari 2026)\n\n*4. Batas Akhir Ujian Tugas Akhir/Skripsi*\n• Gasal: 21 Juli 2025 | Genap: 23 Januari 2026"
+      ]
+    },
+    {
+      "tag": "syarat_skripsi",
+      "patterns": [
+        "4", "4️⃣", "tugas akhir", "skripsi", "syarat sempro", "syarat daftar sempro", "alur pengajuan sidang seminar proposal", "cara daftar sempro", "berkas sempro", "info seminar proposal"
+      ],
+      "responses": [
+        "🎓 *ALUR & SYARAT PENGAJUAN SEMINAR PROPOSAL (SEMPRO)*\n\n1️⃣ *Validasi Bimbingan di Sipintar:* Unggah Formulir Bimbingan Skripsi & minta validasi Admin Prodi.\n2️⃣ *Unggah Berkas Sempro di Sipintar (2 SKS):*\n• Formulir Bimbingan Skripsi\n• Lembar Persetujuan Judul oleh Pembimbing\n• Surat Pernyataan Komitmen Penyelesaian Skripsi\n• Draft Proposal\n• Lembar Pengesahan Topik Skripsi*\n• Halaman Penilaian Sempro*\n• Rangkuman Hasil Revisi Penilaian Sempro*\n• File Proposal Setelah Revisi\n3️⃣ *Berkas Fisik ke TU:* Kumpulkan hardfile draft proposal (ukuran A5 tidak dijilid) rangkap 3 dalam map L transparan.\n4️⃣ *Isi Google Form Pendaftaran (Akun UNESA):* Unggah Formulir Pengajuan Sempro, Transkrip Sementara, Lembar Persetujuan Judul, Tanda Terima TU, dan Draft Proposal.\n5️⃣ *Konfirmasi WA:* Hubungi Admin Prodi setelah mengisi GForm.\n6️⃣ *Penetapan Penguji:* Maksimal 7 hari kerja, lalu isi GForm Kesediaan Penguji dari Admin.\n7️⃣ *Hari Pelaksanaan:* Ambil kembali draft sempro di TU untuk diserahkan ke dosen penguji."
+      ]
+    },
+    {
+      "tag": "kontak_ruangan",
+      "patterns": [
+        "5", "5️⃣", "kontak", "ruangan", "daftar ruangan", "ruang kelas dimana", "kontak admin prodi", "email prodi", "nomor telepon prodi", "kontak ti unesa"
+      ],
+      "responses": [
+        "🏢 *KONTAK PRODI & DAFTAR RUANGAN KULIAH*\n\n*Kontak Resmi S1 Teknik Informatika UNESA:*\n• *Email:* s1-ti@unesa.ac.id\n• *Telepon:* +6231-8280009\n\n*Daftar Ruangan Perkuliahan:*\n• *Sains Komputasi:* A10.01.01\n• *Pemrograman Berbasis Platform:* A10.01.04\n• *Basis Data:* A10.01.19\n• *Jaringan Komputer:* A10.03.01\n• *Kecerdasan Buatan:* A10.04.20\n• *Bahasa Indonesia & Inggris:* VIRTUAL"
+      ]
+    },
+    {
+      "tag": "cek_dpa",
+      "patterns": [
+        "6", "6️⃣", "cek dpa", "cek dosen wali", "siapa dosen wali saya", "dosen pembimbing akademik", "cari dpa", "info dpa"
+      ],
+      "responses": [
+        "👨‍🏫 *CEK DOSEN PEMBIMBING AKADEMIK (DPA)*\n\nSilakan ketik *Nama Lengkap* atau *NIM* kamu secara langsung untuk mengetahui Kelas dan Dosen Wali kamu.\n\n_Contoh: *Aldio Khasy Shiham* atau *25051204238*_"
+      ]
+    },
+    {
+      "tag": "terima_kasih",
+      "patterns": [
+        "makasih", "terima kasih", "thanks", "oke siap", "mantap min", "makasih infonya", "tq"
+      ],
+      "responses": [
+        "Sama-sama! Senang bisa membantu. Semangat kuliahnya di UNESA! 🙌"
+      ]
+    }
+  ]
+}
