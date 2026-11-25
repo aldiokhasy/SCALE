@@ -15,9 +15,9 @@
         "menu", "bantuan", "help", "bisa apa aja", "fitur", "daftar layanan", "info apa saja", "cara pakai"
       ],
       "responses": [
-       "📋 *DAFTAR LAYANAN SCALE*\n\nSilakan ketik *angka* atau pertanyaan seputar topik berikut:\n1️⃣ *Jadwal Kuliah Semester 3*\n2️⃣ *Kalender Akademik 2025/2026*\n3️⃣ *Administrasi, KRS & UKT*\n4️⃣ *Tugas Akhir / Sempro*\n5️⃣ *Kontak & Daftar Ruangan*\n6️⃣ *Cek Dosen Wali / DPA*"
-    ]
-  },
+       "📋 *DAFTAR LAYANAN SCALE*\n\nSilakan ketik *angka* atau pertanyaan seputar topik berikut:\n1️⃣ *Jadwal Kuliah Semester 3*\n2️⃣ *Kalender Akademik 2025/2026*\n3️⃣ *Administrasi, KRS & UKT*\n4️⃣ *Tugas Akhir / Sempro*\n5️⃣ *Kontak & Daftar Ruangan*\n6️⃣ *Cek Dosen Wali / DPA*\n7️⃣ *CP Email Dosen Semester 3 & DPA*"
+      ]
+    },
     {
       "tag": "daftar_jadwal",
       "patterns": [
@@ -133,6 +133,15 @@
       ],
       "responses": [
         "👨‍🏫 *CEK DOSEN PEMBIMBING AKADEMIK (DPA)*\n\nSilakan ketik *Nama Lengkap* atau *NIM* kamu secara langsung untuk mengetahui Kelas dan Dosen Wali kamu.\n\n_Contoh: *Aldio Khasy Shiham* atau *25051204238*_"
+      ]
+    },
+    {
+      "tag": "cp_email_dosen",
+      "patterns": [
+        "7", "7️⃣", "cp dosen", "email dosen", "kontak dosen", "daftar dosen", "cp email dosen", "minta email dosen", "cari cp dosen", "siapa email dosen matkul ini", "boleh minta kontak dosen", "nomor wa dosen", "info kontak dosen", "alamat email dosen"
+      ],
+      "responses": [
+        "📧 *CONTACT PERSON & EMAIL DOSEN*\n\nSilakan ketik *Nama Dosen* secara langsung untuk melihat alamat email dan keterangannya.\n\n_Contoh: *Bu Nurita*, *Email Bu Yuni*, atau *Rifqi Abdillah*_"
       ]
     },
     {

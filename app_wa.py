@@ -2,6 +2,7 @@ import json
 import random
 import pickle
 import re
+import csv
 import numpy as np
 import pandas as pd
 import requests
@@ -30,10 +31,98 @@ df_dpa.columns = df_dpa.columns.str.strip()
 df_dpa['NIM'] = df_dpa['NIM'].astype(str).str.strip()
 df_dpa['NAMA_CLEAN'] = df_dpa['NAMA LENGKAP'].astype(str).str.strip().str.lower()
 
+# --- 4. MUAT DATABASE KONTAK DOSEN (CSV) ---
+dosen_dict = {}
+with open('kontak_dosen.csv', 'r', encoding='utf-8-sig', newline='') as f:
+    sample = f.read(1024)
+    f.seek(0)
+    pemisah = ';' if sample.count(';') >= sample.count(',') else ','
+    reader = csv.reader(f, delimiter=pemisah)
+
+    for parts in reader:
+        parts = [p.replace('\n', ' ').replace('"', '').strip() for p in parts]
+        if len(parts) >= 3 and parts[1] and 'NAMA' not in parts[1].upper():
+            nama = re.sub(r'\s+', ' ', parts[1]).strip()
+            email = parts[2].strip()
+            ket = ', '.join([p for p in parts[3:] if p]).strip() or '-'
+            nama_clean = nama.lower()
+
+            # Jika dosen yang sama muncul lebih dari 1 baris, gabungkan keterangannya
+            if nama_clean in dosen_dict:
+                if ket != '-' and ket not in dosen_dict[nama_clean]['KETERANGAN']:
+                    dosen_dict[nama_clean]['KETERANGAN'] += f" & {ket}"
+                if dosen_dict[nama_clean]['EMAIL'] in ('', '-') and email:
+                    dosen_dict[nama_clean]['EMAIL'] = email
+            else:
+                dosen_dict[nama_clean] = {
+                    'NO': str(len(dosen_dict) + 1),
+                    'NAMA DOSEN': nama,
+                    'EMAIL': email,
+                    'KETERANGAN': ket,
+                    'NAMA_CLEAN': nama_clean
+                }
+
+df_dosen = pd.DataFrame(list(dosen_dict.values()))
+
+
+def format_kartu_dosen(row):
+    email = row['EMAIL'] if row['EMAIL'] else "-"
+    ket = row['KETERANGAN'] if row['KETERANGAN'] else "-"
+    return (
+        "📧 *CONTACT PERSON & EMAIL DOSEN*\n\n"
+        f"• *Nama:* {row['NAMA DOSEN']}\n"
+        f"• *Email:* {email}\n"
+        f"• *Keterangan:* {ket}"
+    )
+
+
+def cari_kontak_dosen(pesan):
+    teks = pesan.strip().lower()
+
+    kata_pemicu = {"kontak", "cp", "email", "nomor", "wa", "dosen", "pak", "bu", "bapak", "ibu"}
+    kata_list = re.findall(r'\w+', teks)
+
+    # Buang kata-kata umum/sapaan agar tersisa inti nama dosen saja
+    stop_words = {
+        "kontak", "cp", "email", "nomor", "wa", "cari", "dosen",
+        "pak", "bu", "bapak", "ibu", "minta", "info", "alamat", "nya"
+    }
+    kata_kunci = [k for k in kata_list if k not in stop_words and len(k) >= 3]
+
+    if not kata_kunci:
+        return None
+
+    kata_umum = {"jadwal", "kuliah", "menu", "admin", "prodi", "skripsi", "sempro", "ukt", "krs"}
+    if len(kata_kunci) == 1 and kata_kunci[0] in kata_umum:
+        return None
+
+    # Jika user mengetik >= 2 kata tanpa kata pemicu dosen (misal nama lengkap mahasiswa DPA),
+    # lewati pencarian dosen agar dicek ke database DPA terlebih dahulu
+    ada_pemicu = any(k in kata_pemicu for k in kata_list)
+    if not ada_pemicu and len(kata_kunci) >= 2:
+        cek_dpa = df_dpa['NAMA_CLEAN'].str.contains(re.escape(" ".join(kata_kunci)), na=False).any()
+        if cek_dpa:
+            return None
+
+    mask = pd.Series(True, index=df_dosen.index)
+    for kata in kata_kunci:
+        mask = mask & df_dosen['NAMA_CLEAN'].str.contains(re.escape(kata), na=False)
+    hasil = df_dosen[mask]
+
+    if len(hasil) == 1:
+        return format_kartu_dosen(hasil.iloc[0])
+    elif 1 < len(hasil) <= 5:
+        daftar = "\n".join([f"• *{r['NAMA DOSEN']}*" for _, r in hasil.iterrows()])
+        return (
+            f"🔍 Ditemukan beberapa dosen dengan nama tersebut:\n\n{daftar}\n\n"
+            "_Silakan ketik nama dosen yang lebih lengkap untuk melihat detail kontak._"
+        )
+
+    return None
+
 
 def cari_data_dpa(pesan):
     teks = pesan.strip().lower()
-    # Bersihkan awalan jika user mengetik "cek dpa nama" atau "dpa nama"
     teks = re.sub(r'^(cek\s+dpa|cek\s+dosen\s+wali|dpa|nama)\s*[:\-]?\s*', '', teks).strip()
 
     if len(teks) < 3:
@@ -52,10 +141,9 @@ def cari_data_dpa(pesan):
     if len(hasil_exact) == 1:
         return format_kartu_dpa(hasil_exact.iloc[0])
 
-    # C. Cek berdasarkan potongan nama (minimal 2 kata, atau 1 kata jika unik)
+    # C. Cek berdasarkan potongan nama
     kata_kunci = teks.split()
     if len(kata_kunci) >= 2:
-        # Cari baris yang mengandung semua kata yang diketik user
         mask = pd.Series(True, index=df_dpa.index)
         for kata in kata_kunci:
             mask = mask & df_dpa['NAMA_CLEAN'].str.contains(re.escape(kata), na=False)
@@ -84,7 +172,7 @@ def format_kartu_dpa(row):
     )
 
 
-# --- 4. FUNGSI PREDIKSI AI (MLP NEURAL NETWORK) ---
+# --- 5. FUNGSI PREDIKSI AI (MLP NEURAL NETWORK) ---
 def bersihkan_kalimat(kalimat):
     kalimat = re.sub(r'[^\w\s]', '', kalimat.lower())
     kata_kata = kalimat.split()
@@ -98,12 +186,17 @@ def buat_bag_of_words(kalimat):
 
 
 def prediksi_jawaban(pesan):
-    # Prioritas 1: Cek apakah pesan adalah pencarian Nama/NIM mahasiswa di CSV
+    # Prioritas 1: Cek apakah pesan menyebut nama spesifik dosen
+    jawaban_dosen = cari_kontak_dosen(pesan)
+    if jawaban_dosen:
+        return jawaban_dosen
+
+    # Prioritas 2: Cek apakah pesan adalah pencarian Nama/NIM mahasiswa di CSV DPA
     jawaban_dpa = cari_data_dpa(pesan)
     if jawaban_dpa:
         return jawaban_dpa
 
-    # Prioritas 2: Gunakan Model AI (Neural Network) untuk pertanyaan layanan akademik
+    # Prioritas 3: Gunakan Model AI (Neural Network) untuk pertanyaan layanan akademik & panduan menu
     bow = buat_bag_of_words(pesan)
     probabilitas = model.predict_proba(bow)[0]
     indeks_tertinggi = np.argmax(probabilitas)
@@ -144,5 +237,5 @@ def webhook_whatsapp():
 
 
 if __name__ == '__main__':
-    print("🚀 Server Chatbot SCALE (AI + Database DPA) berjalan di port 5000...")
+    print("🚀 Server Chatbot SCALE (AI + Database DPA & Dosen) berjalan di port 5000...")
     app.run(port=5000)
