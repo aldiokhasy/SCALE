@@ -1,4 +1,4 @@
-# SCALE — Sistem Chatbot Akademik & Layanan Edukasi
+# SCALE — Sistem Chatbot Akademik & Layanan Edukasi.
 
 **SCALE** adalah asisten virtual akademik berbasis WhatsApp untuk mahasiswa **Program Studi S1 Teknik Informatika, Universitas Negeri Surabaya (UNESA)**. 
 
