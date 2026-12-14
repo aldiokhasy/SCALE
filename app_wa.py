@@ -237,6 +237,5 @@ def webhook_whatsapp():
 
 
 if __name__ == '__main__':
-    port = int(os.environ.get("PORT", 5000))
-    print(f"Server Chatbot SCALE (AI + Database DPA & Dosen) berjalan di port {port}...")
-    app.run(host="0.0.0.0", port=port)
+    print("Server Chatbot SCALE (AI + Database DPA & Dosen) berjalan di port 5000...")
+    app.run(port=5000)
