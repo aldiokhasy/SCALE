@@ -3,7 +3,7 @@
     {
       "tag": "sapaan",
       "patterns": [
-        "halo", "hai", "p", "assalamualaikum", "selamat pagi", "selamat siang", "selamat sore", "permisi", "bro", "min", "admin"
+        "halo", "hai", "p", "assalamualaikum", "selamat pagi", "selamat siang", "selamat sore", "permisi", "bro", "min", "admin", "tes"
       ],
       "responses": [
         "Halo! Selamat datang di *SCALE (Sistem Chatbot Akademik & Layanan Edukasi)* 🎓\n\nAda yang bisa saya bantu seputar jadwal kuliah Semester 3 atau layanan akademik UNESA? Ketik *menu* untuk melihat daftar informasi."
